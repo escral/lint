@@ -120,9 +120,11 @@ async function vueConfig(options: Parameters<typeof vueRules>[0], indent: number
     const [
         vuePlugin,
         vueTsEslintConfig,
+        tseslint,
     ] = await Promise.all([
         interopDefault(import('eslint-plugin-vue')),
         interopDefault(import('@vue/eslint-config-typescript')),
+        interopDefault(import('typescript-eslint')),
     ] as const)
 
     return [
@@ -133,6 +135,15 @@ async function vueConfig(options: Parameters<typeof vueRules>[0], indent: number
             languageOptions: {
                 parserOptions: {
                     warnOnUnsupportedTypeScriptVersion: false,
+                },
+            },
+        },
+        {
+            // Plain <script> blocks default to espree, which crashes TS rules like consistent-type-imports
+            files: ['**/*.vue'],
+            languageOptions: {
+                parserOptions: {
+                    parser: tseslint.parser,
                 },
             },
         },
