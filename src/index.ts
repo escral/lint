@@ -302,7 +302,7 @@ const config = async (options: {
                 '@stylistic/space-before-blocks': ['error', 'always'],
                 '@stylistic/quotes': ['warn', 'single', {
                     avoidEscape: true,
-                    allowTemplateLiterals: true,
+                    allowTemplateLiterals: 'always',
                 }],
             },
         }),

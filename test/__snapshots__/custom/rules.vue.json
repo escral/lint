@@ -129,7 +129,7 @@
     "warn",
     "single",
     {
-      "allowTemplateLiterals": true,
+      "allowTemplateLiterals": "always",
       "avoidEscape": true,
       "ignoreStringLiterals": false
     }
