@@ -4,6 +4,7 @@ import { existsSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { ensureEslintHoisted } from './hoist'
 import { detectPackageManager, managedHooks, prepareLefthookConfig } from './lefthook'
+import { ensurePrepareScript } from './prepare-script'
 
 const NAME = 'lint-hooks'
 
@@ -16,6 +17,14 @@ function main(): number {
 
     const overwrite = process.argv.includes('--overwrite-hooks') || process.argv.includes('--force')
     const packageManager = detectPackageManager(cwd)
+
+    try {
+        if (ensurePrepareScript(cwd)) {
+            console.log(`${NAME}: added \`${NAME}\` to the prepare script in package.json`)
+        }
+    } catch (error) {
+        console.warn(`${NAME}: could not update package.json: ${error instanceof Error ? error.message : String(error)}`)
+    }
 
     if (packageManager === 'pnpm') {
         try {

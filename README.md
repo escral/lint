@@ -8,9 +8,16 @@ Shared ESLint flat config (TypeScript, optional Vue) and Lefthook git hooks.
 pnpm add -D @escral/lint
 ```
 
-`eslint` is a peer dependency: pnpm and npm install it automatically, including the `eslint` binary. Editors resolve
-`eslint` from the project root, so with pnpm `lint-hooks` (below) adds it to `publicHoistPattern` in
-`pnpm-workspace.yaml`; it lands in the root after the next `pnpm install`.
+`eslint` is a peer dependency: pnpm and npm install it automatically, including the `eslint` binary.
+
+Then set up git hooks once:
+
+```bash
+pnpm exec lint-hooks
+```
+
+It adds `"prepare": "lint-hooks"` to `package.json` (so hooks are reinstalled on every `pnpm install`), creates
+`lefthook.yml` and installs the hooks. See [Git hooks](#git-hooks).
 
 `eslint.config.mjs`:
 
@@ -20,16 +27,26 @@ import config from '@escral/lint'
 export default config()
 ```
 
-`package.json`:
+and a `lint` script in `package.json`:
 
 ```json
 {
     "scripts": {
-        "lint": "eslint",
-        "prepare": "lint-hooks"
+        "lint": "eslint"
     }
 }
 ```
+
+### Migrating from 2.x
+
+1. Remove `yorkie`, `lint-staged` and their config (`gitHooks`, `lint-staged` in `package.json`).
+2. `pnpm add -D @escral/lint@^3`, then `pnpm exec lint-hooks`, then `pnpm install`.
+
+Don't add `"prepare": "lint-hooks"` by hand before 3.x is installed: pnpm runs `prepare` during that same install,
+while the old version without the `lint-hooks` binary is still in `node_modules`, and the install fails with exit
+code 127.
+
+If pnpm then stops with `ERR_PNPM_PUBLIC_HOIST_PATTERN_DIFF`, delete `node_modules` and run `pnpm install` again.
 
 ## Options
 
@@ -68,7 +85,9 @@ export default config({}, [
 ## Git hooks
 
 `lint-hooks` adds a managed `lint` command to `pre-commit` in `lefthook.yml` (creating the file if needed),
-then runs `lefthook install`. Lefthook ships with this package. It does nothing when `CI` is set or there is no
+adds itself to the `prepare` script, then runs `lefthook install`. With pnpm it also adds `eslint` to
+`publicHoistPattern` in `pnpm-workspace.yaml`, since editors resolve `eslint` from the project root; it lands there
+after the next `pnpm install`. Lefthook ships with this package. It does nothing when `CI` is set or there is no
 `.git` in the current directory.
 
 ```yaml
