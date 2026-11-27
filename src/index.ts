@@ -1,6 +1,6 @@
 // @ts-expect-error missing types
 import importNewLines from 'eslint-plugin-import-newlines'
-import stylisticTs from '@stylistic/eslint-plugin-ts'
+import stylistic from '@stylistic/eslint-plugin'
 import { createRequire } from 'node:module'
 import { join } from 'node:path'
 
@@ -197,7 +197,7 @@ const config = async (options: {
         ] : []),
         ({
             plugins: {
-                '@stylistic/ts': stylisticTs,
+                '@stylistic': stylistic,
             },
             rules: {
                 ...(noConsole ? {
@@ -217,7 +217,7 @@ const config = async (options: {
                 '@typescript-eslint/explicit-member-accessibility': ['warn'],
                 '@typescript-eslint/consistent-type-imports': 'error',
                 '@typescript-eslint/no-unused-vars': 'warn',
-                '@stylistic/ts/type-annotation-spacing': 'error',
+                '@stylistic/type-annotation-spacing': 'error',
 
                 // General
                 'semi': ['error', useSemicolonAtEnd],

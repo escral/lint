@@ -1,6 +1,7 @@
 {
-  "@stylistic/ts/type-annotation-spacing": [
-    "error"
+  "@stylistic/type-annotation-spacing": [
+    "error",
+    {}
   ],
   "@typescript-eslint/ban-ts-comment": [
     "off"
@@ -234,7 +235,16 @@
     }
   ],
   "no-unused-vars": [
-    "off"
+    "off",
+    {
+      "vars": "all",
+      "args": "after-used",
+      "ignoreRestSiblings": false,
+      "caughtErrors": "all",
+      "ignoreClassWithStaticInitBlock": false,
+      "ignoreUsingDeclarations": false,
+      "reportUsedIgnorePattern": false
+    }
   ],
   "no-var": [
     "error"

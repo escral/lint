@@ -1,6 +1,7 @@
 {
-  "@stylistic/ts/type-annotation-spacing": [
-    "error"
+  "@stylistic/type-annotation-spacing": [
+    "error",
+    {}
   ],
   "@typescript-eslint/ban-ts-comment": [
     "off"
@@ -226,7 +227,16 @@
     }
   ],
   "no-unused-vars": [
-    "off"
+    "off",
+    {
+      "vars": "all",
+      "args": "after-used",
+      "ignoreRestSiblings": false,
+      "caughtErrors": "all",
+      "ignoreClassWithStaticInitBlock": false,
+      "ignoreUsingDeclarations": false,
+      "reportUsedIgnorePattern": false
+    }
   ],
   "no-var": [
     "error"
@@ -349,6 +359,9 @@
       }
     }
   ],
+  "vue/block-order": [
+    "warn"
+  ],
   "vue/block-tag-newline": [
     "error",
     {
@@ -361,9 +374,6 @@
   ],
   "vue/component-name-in-template-casing": [
     "error"
-  ],
-  "vue/component-tags-order": [
-    "warn"
   ],
   "vue/custom-event-name-casing": [
     "warn"
@@ -453,6 +463,9 @@
   "vue/no-deprecated-data-object-declaration": [
     "error"
   ],
+  "vue/no-deprecated-delete-set": [
+    "error"
+  ],
   "vue/no-deprecated-destroyed-lifecycle": [
     "error"
   ],
@@ -475,6 +488,9 @@
     "error"
   ],
   "vue/no-deprecated-inline-template": [
+    "error"
+  ],
+  "vue/no-deprecated-model-definition": [
     "error"
   ],
   "vue/no-deprecated-props-default-this": [
@@ -548,6 +564,9 @@
   ],
   "vue/no-ref-as-operand": [
     "error"
+  ],
+  "vue/no-required-prop-with-default": [
+    "warn"
   ],
   "vue/no-reserved-component-names": [
     "error"
