@@ -2,6 +2,7 @@
 import { spawnSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { createRequire } from 'node:module'
+import { ensureEslintHoisted } from './hoist'
 import { detectPackageManager, managedHooks, prepareLefthookConfig } from './lefthook'
 
 const NAME = 'lint-hooks'
@@ -14,9 +15,20 @@ function main(): number {
     }
 
     const overwrite = process.argv.includes('--overwrite-hooks') || process.argv.includes('--force')
+    const packageManager = detectPackageManager(cwd)
+
+    if (packageManager === 'pnpm') {
+        try {
+            if (ensureEslintHoisted(cwd)) {
+                console.log(`${NAME}: added eslint to publicHoistPattern, run \`pnpm install\` to apply it`)
+            }
+        } catch (error) {
+            console.warn(`${NAME}: could not hoist eslint: ${error instanceof Error ? error.message : String(error)}`)
+        }
+    }
 
     try {
-        const result = prepareLefthookConfig(cwd, managedHooks(detectPackageManager(cwd)), overwrite)
+        const result = prepareLefthookConfig(cwd, managedHooks(packageManager), overwrite)
 
         if (result.created) {
             console.log(`${NAME}: created ${result.configPath}`)

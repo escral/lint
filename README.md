@@ -8,6 +8,10 @@ Shared ESLint flat config (TypeScript, optional Vue) and Lefthook git hooks.
 pnpm add -D @escral/lint
 ```
 
+`eslint` is a peer dependency: pnpm and npm install it automatically, including the `eslint` binary. Editors resolve
+`eslint` from the project root, so with pnpm `lint-hooks` (below) adds it to `publicHoistPattern` in
+`pnpm-workspace.yaml`; it lands in the root after the next `pnpm install`.
+
 `eslint.config.mjs`:
 
 ```js
@@ -73,7 +77,7 @@ pre-commit:
     # @escral/lint: lint begin
     lint:
       glob: "*.{js,mjs,cjs,jsx,ts,mts,cts,tsx,vue}"
-      run: pnpm lint --fix {staged_files}
+      run: pnpm lint --fix --no-warn-ignored {staged_files}
       stage_fixed: true
     # @escral/lint: lint end
 ```
