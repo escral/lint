@@ -13,10 +13,10 @@ const CONFIG_NAMES = ['lefthook.yml', 'lefthook.yaml']
 const LINT_GLOB = '*.{js,mjs,cjs,jsx,ts,mts,cts,tsx,vue}'
 
 const lintCommand: Record<PackageManager, string> = {
-    pnpm: 'pnpm lint --fix {staged_files}',
-    yarn: 'yarn lint --fix {staged_files}',
-    bun: 'bun run lint --fix {staged_files}',
-    npm: 'npm run lint -- --fix {staged_files}',
+    pnpm: 'pnpm lint --fix --no-warn-ignored {staged_files}',
+    yarn: 'yarn lint --fix --no-warn-ignored {staged_files}',
+    bun: 'bun run lint --fix --no-warn-ignored {staged_files}',
+    npm: 'npm run lint -- --fix --no-warn-ignored {staged_files}',
 }
 
 export function managedHooks(packageManager: PackageManager): ManagedHook[] {

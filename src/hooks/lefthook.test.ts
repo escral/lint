@@ -12,7 +12,7 @@ describe('createConfig', () => {
             '    # @escral/lint: lint begin',
             '    lint:',
             '      glob: "*.{js,mjs,cjs,jsx,ts,mts,cts,tsx,vue}"',
-            '      run: pnpm lint --fix {staged_files}',
+            '      run: pnpm lint --fix --no-warn-ignored {staged_files}',
             '      stage_fixed: true',
             '    # @escral/lint: lint end',
             '',
