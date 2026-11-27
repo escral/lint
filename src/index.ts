@@ -220,29 +220,29 @@ const config = async (options: {
                 '@stylistic/type-annotation-spacing': 'error',
 
                 // General
-                'semi': ['error', useSemicolonAtEnd],
-                'indent': ['error', indent],
+                '@stylistic/semi': ['error', useSemicolonAtEnd],
+                '@stylistic/indent': ['error', indent, { SwitchCase: 0 }],
                 ...(forceMultilineIfs ? {
                     'curly': ['error', 'all'],
                 } : {}),
-                'comma-dangle': ['error', 'always-multiline'],
-                'object-curly-spacing': ['warn', 'always', { 'arraysInObjects': false }],
-                'keyword-spacing': ['error', {
+                '@stylistic/comma-dangle': ['error', 'always-multiline'],
+                '@stylistic/object-curly-spacing': ['warn', 'always', { 'arraysInObjects': false }],
+                '@stylistic/keyword-spacing': ['error', {
                     before: true,
                     after: true,
                 }],
-                'block-spacing': ['error'],
-                'arrow-spacing': ['error'],
-                'template-curly-spacing': ['error'],
-                'computed-property-spacing': ['error', 'never'],
-                'key-spacing': ['error'],
-                'comma-spacing': ['error', {
+                '@stylistic/block-spacing': ['error'],
+                '@stylistic/arrow-spacing': ['error'],
+                '@stylistic/template-curly-spacing': ['error'],
+                '@stylistic/computed-property-spacing': ['error', 'never'],
+                '@stylistic/key-spacing': ['error'],
+                '@stylistic/comma-spacing': ['error', {
                     'before': false,
                     'after': true,
                 }],
-                'space-infix-ops': ['error'],
-                'space-in-parens': ['error', 'never'],
-                'padding-line-between-statements': [
+                '@stylistic/space-infix-ops': ['error'],
+                '@stylistic/space-in-parens': ['error', 'never'],
+                '@stylistic/padding-line-between-statements': [
                     'error',
                     {
                         'blankLine': 'never',
@@ -285,22 +285,22 @@ const config = async (options: {
                         'next': '*',
                     },
                 ],
-                'padded-blocks': ['error', 'never'],
-                'func-call-spacing': ['error', 'never'],
-                'no-multiple-empty-lines': ['error', {
+                '@stylistic/padded-blocks': ['error', 'never'],
+                '@stylistic/function-call-spacing': ['error', 'never'],
+                '@stylistic/no-multiple-empty-lines': ['error', {
                     'max': 1,
                     'maxEOF': 1,
                 }],
-                'lines-between-class-members': ['error', 'always', {
+                '@stylistic/lines-between-class-members': ['error', 'always', {
                     exceptAfterSingleLine: true,
                 }],
-                'space-before-function-paren': ['error', {
+                '@stylistic/space-before-function-paren': ['error', {
                     'anonymous': 'never',
                     'named': 'never',
                     'asyncArrow': 'always',
                 }],
-                'space-before-blocks': ['error', 'always'],
-                'quotes': ['warn', 'single', {
+                '@stylistic/space-before-blocks': ['error', 'always'],
+                '@stylistic/quotes': ['warn', 'single', {
                     avoidEscape: true,
                     allowTemplateLiterals: true,
                 }],
