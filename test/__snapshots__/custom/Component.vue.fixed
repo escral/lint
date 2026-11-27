@@ -1,0 +1,41 @@
+<template>
+  <div
+    class="static"
+    :class="{ active: isActive }"
+  >
+    <my-button
+      id="b"
+      :disabled="true"
+      class="a"
+      title="c"
+      @custom_event="onClick"
+    >
+      Click
+    </my-button>
+    <span class="x y">{{ count }}</span>
+  </div>
+</template>
+
+<script setup>
+defineOptions({ name: 'OtherName' });
+const p = defineProps({
+  title: Object,
+  count: Number,
+});
+const emit = defineEmits(['custom_event']);
+const isActive = ref(false);
+const count = computed(() => p.count);
+const first = {
+  a: 1,
+  b: 2,
+};
+const second = {
+  c: 3,
+  d: 4,
+};
+
+function onClick() {
+  emit('custom_event');
+}
+</script>
+

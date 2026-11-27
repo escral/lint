@@ -1,0 +1,9 @@
+8:7 warn vue/prefer-true-attribute-shorthand: Boolean prop with 'true' value should be written in shorthand form.
+19:1 error vue/block-lang: The 'lang' attribute of '<script>' is missing.
+20:23 error vue/match-component-file-name: Component name `OtherName` should match file name `Component`.
+21:7 error vue/require-macro-variable-name: The variable name of "defineProps" must be "props".
+22:3 warn vue/require-default-prop: Prop 'title' requires default value to be set.
+23:3 warn vue/require-default-prop: Prop 'count' requires default value to be set.
+28:7 warn @typescript-eslint/no-unused-vars: 'first' is assigned a value but never used.
+32:7 warn @typescript-eslint/no-unused-vars: 'second' is assigned a value but never used.
+38:8 warn vue/custom-event-name-casing: Custom event name 'custom_event' must be camelCase.

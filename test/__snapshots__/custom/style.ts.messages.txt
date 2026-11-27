@@ -1,0 +1,3 @@
+16:27 warn no-empty-function: Unexpected empty async arrow function.
+28:40 warn no-console: Unexpected console statement. Only these console methods are allowed: warn.
+55:18 warn no-empty-function: Unexpected empty function 'empty'.

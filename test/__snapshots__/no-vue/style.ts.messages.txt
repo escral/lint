@@ -1,0 +1,2 @@
+16:27 warn no-empty-function: Unexpected empty async arrow function.
+55:18 warn no-empty-function: Unexpected empty function 'empty'.

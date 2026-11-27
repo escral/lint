@@ -1,0 +1,17 @@
+<template>
+    <div>{{ label }}</div>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+import type { Ref } from 'vue'
+
+const props = defineProps<{ label: string }>()
+const emit = defineEmits<{(e: 'change', value: number): void }>()
+const counter: Ref<number> = ref(0)
+watch(counter, () => {
+    emit('change', counter.value)
+})
+
+console.log(props.label)
+</script>
