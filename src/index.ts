@@ -1,8 +1,8 @@
 // @ts-expect-error missing types
 import importNewLines from 'eslint-plugin-import-newlines'
 import stylisticTs from '@stylistic/eslint-plugin-ts'
-
-declare const process: any
+import { createRequire } from 'node:module'
+import { join } from 'node:path'
 
 const vueRules = (options: {
     indent?: number,
@@ -91,8 +91,59 @@ async function interopDefault<T>(m: Awaitable<T>): Promise<T extends {
     return (resolved as any).default || resolved
 }
 
+function isVueInstalled(): boolean {
+    try {
+        createRequire(join(process.cwd(), 'package.json')).resolve('vue')
+
+        return true
+    } catch {
+        return false
+    }
+}
+
+async function typescriptConfig(): Promise<any[]> {
+    const tseslint = await interopDefault(import('typescript-eslint'))
+
+    return [
+        ...tseslint.configs.recommended,
+        {
+            languageOptions: {
+                parserOptions: {
+                    warnOnUnsupportedTypeScriptVersion: false,
+                },
+            },
+        },
+    ]
+}
+
+async function vueConfig(options: Parameters<typeof vueRules>[0], indent: number): Promise<any[]> {
+    const [
+        vuePlugin,
+        vueTsEslintConfig,
+    ] = await Promise.all([
+        interopDefault(import('eslint-plugin-vue')),
+        interopDefault(import('@vue/eslint-config-typescript')),
+    ] as const)
+
+    return [
+        ...vuePlugin.configs['flat/recommended'],
+        // @ts-ignore
+        ...vueTsEslintConfig(),
+        {
+            languageOptions: {
+                parserOptions: {
+                    warnOnUnsupportedTypeScriptVersion: false,
+                },
+            },
+        },
+        ...vueRules(Object.assign({
+            indent,
+        }, options || {})),
+    ]
+}
+
 const config = async (options: {
-    /** @todo Make it work with vue disabled */
+    /** Enabled automatically when `vue` is resolvable from the project */
     vue?: false | Parameters<typeof vueRules>[0],
     semi?: 'always' | 'never',
     indent?: number,
@@ -104,7 +155,7 @@ const config = async (options: {
         maxLen: number
     },
     forceMultilineIfs?: boolean,
-} = {}) => {
+} = {}, customRules: any[] = []): Promise<any[]> => {
     const useSemicolonAtEnd = options.semi ?? 'never'
     const indent = options.indent ?? 4
     const noConsole = options.noConsole ?? false
@@ -112,43 +163,13 @@ const config = async (options: {
         items: 4,
         maxLen: 120,
     } : (options.importNewlines ?? false)
-    const useVue = options.vue === undefined ? true : Boolean(options.vue)
+    const useVue = options.vue === false ? false : (options.vue !== undefined || isVueInstalled())
     const forceMultilineIfs = options.forceMultilineIfs ?? true
 
     return [
-        ...await (async () => {
-            // noinspection ES6MissingAwait
-            const [
-                vuePlugin,
-                vueTsEslintConfig,
-            ] = await Promise.all([
-                interopDefault(import('eslint-plugin-vue')),
-                interopDefault(import('@vue/eslint-config-typescript')),
-            ] as const)
-
-            const result = [
-                ...vuePlugin.configs['flat/recommended'],
-                // @ts-ignore
-                ...vueTsEslintConfig(),
-                {
-                    languageOptions: {
-                        parserOptions: {
-                            warnOnUnsupportedTypeScriptVersion: false,
-                        },
-                    },
-                },
-            ]
-
-            if (useVue) {
-                result.push(
-                    ...vueRules(Object.assign({
-                        indent,
-                    }, options.vue || {})),
-                )
-            }
-
-            return result
-        })(),
+        ...(useVue
+            ? await vueConfig(typeof options.vue === 'object' ? options.vue : undefined, indent)
+            : await typescriptConfig()),
         ...(importNewlines ? [
             {
                 'plugins': {
@@ -163,21 +184,6 @@ const config = async (options: {
                 },
             },
         ] : []),
-        {
-            files: ['**/*.{ts,tsx,vue}'],
-            languageOptions: {
-                parser: await import('vue-eslint-parser'),
-                parserOptions: {
-                    parser: await import('@typescript-eslint/parser'),
-                    extraFileExtensions: ['.vue'],
-                    ecmaVersion: 2020,
-                    sourceType: 'module',
-                }
-            },
-            rules: {
-                '@typescript-eslint/consistent-type-imports': 'error',
-            }
-        },
         ({
             plugins: {
                 '@stylistic/ts': stylisticTs,
@@ -198,6 +204,7 @@ const config = async (options: {
                 'no-empty-function': ['warn'],
                 '@typescript-eslint/ban-ts-comment': ['off'],
                 '@typescript-eslint/explicit-member-accessibility': ['warn'],
+                '@typescript-eslint/consistent-type-imports': 'error',
                 '@typescript-eslint/no-unused-vars': 'warn',
                 '@stylistic/ts/type-annotation-spacing': 'error',
 
@@ -297,6 +304,7 @@ const config = async (options: {
                 '.*/*',
             ],
         },
+        ...customRules,
     ]
 }
 

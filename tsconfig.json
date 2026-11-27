@@ -4,8 +4,9 @@
             "ESNext"
         ],
         "target": "ESNext",
-        "module": "NodeNext",
-        "moduleResolution": "NodeNext",
+        "module": "ESNext",
+        "moduleResolution": "Bundler",
+        "types": ["node"],
         "strict": true,
         "resolveJsonModule": true,
         "esModuleInterop": true,

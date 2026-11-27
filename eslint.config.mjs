@@ -1,3 +1,3 @@
-import config from './dist/index.mjs'
+import config from './dist/index.js'
 
 export default config()

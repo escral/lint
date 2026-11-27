@@ -1,0 +1,8 @@
+pre-commit:
+  commands:
+    # @escral/lint: lint begin
+    lint:
+      glob: "*.{js,mjs,cjs,jsx,ts,mts,cts,tsx,vue}"
+      run: pnpm lint --fix {staged_files}
+      stage_fixed: true
+    # @escral/lint: lint end

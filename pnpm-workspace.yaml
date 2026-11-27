@@ -1,0 +1,6 @@
+allowBuilds:
+  esbuild: true
+  lefthook: false
+permissions:
+  tsdown:
+    skills: false
