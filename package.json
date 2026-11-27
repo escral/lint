@@ -20,14 +20,14 @@
         }
     },
     "scripts": {
-        "pub": "pnpm build && pnpm exec new-version -s && pnpm publish --access public",
+        "release": "pnpm build && new-version && pnpm publish",
         "build": "tsdown",
         "lint": "eslint",
         "test": "vitest run",
         "prepare": "pnpm build && node ./dist/hooks.js"
     },
     "devDependencies": {
-        "@escral/versioning": "^1.5",
+        "@escral/versioning": "^2.0.0",
         "@types/node": "^22.20.7",
         "eslint": "^10.15.0",
         "tsdown": "^0.23.7",

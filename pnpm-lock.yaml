@@ -235,8 +235,8 @@ importers:
         version: 8.74.0(eslint@10.15.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)
     devDependencies:
       '@escral/versioning':
-        specifier: ^1.5
-        version: 1.5.0
+        specifier: ^2.0.0
+        version: 2.0.0
       '@types/node':
         specifier: ^22.20.7
         version: 22.20.7
@@ -443,9 +443,9 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@escral/versioning@1.5.0':
-    resolution: {integrity: sha512-ZpQjNazPyeVv2F1l16VRdbFvKuFXfa+D6/wmHw9iIWAowrKvyesio9bO8tCLCTrDLe3gNOuqIwX6g+ikHjgbZw==}
-    engines: {node: '>=18.0'}
+  '@escral/versioning@2.0.0':
+    resolution: {integrity: sha512-EM0D7NQ0a1czKndGwbW9mc2IAWx3SI61/V1FqjDSIZx+r0lxHWpgp9L8BWnoikBAhr+MCUj/NmkBNgslNzbcSg==}
+    engines: {node: '>=22.0'}
     hasBin: true
 
   '@eslint-community/eslint-utils@4.10.1':
@@ -969,8 +969,8 @@ packages:
     resolution: {integrity: sha512-XWAtwJ6OHO+tj0EKCs0Y2UamnyOxseZWltU4x2U2wh8g4AigdjwvtUjvLP2tqkA/avxHEtzxNaqGq/YGNwckKg==}
     engines: {node: '>=18'}
 
-  citty@0.1.6:
-    resolution: {integrity: sha512-tskPPKEs8D2KPafUypv2gxwJP8h/OaJmC82QQGGDQcHvXX43xF2VDACcJVmZ0EuSxkpO9Kc4MlrA3q0+FG58AQ==}
+  citty@0.2.2:
+    resolution: {integrity: sha512-+6vJA3L98yv+IdfKGZHBNiGW5KHn22e/JwID0Strsz8h4S/csAu/OuICwxrg44k5MRiZHWIo8XXuJgQTriRP4w==}
 
   consola@3.4.2:
     resolution: {integrity: sha512-5IKcdX0nnYavi6G7TtOhwkYzyjfJlatbjMjuLSfE2kYT5pMDOilZ4OvMhi637CcDICTmz3wARPoyhqyX1Y+XvA==}
@@ -1875,10 +1875,11 @@ snapshots:
   '@esbuild/win32-x64@0.27.7':
     optional: true
 
-  '@escral/versioning@1.5.0':
+  '@escral/versioning@2.0.0':
     dependencies:
-      citty: 0.1.6
+      citty: 0.2.2
       consola: 3.4.2
+      semver: 7.8.6
 
   '@eslint-community/eslint-utils@4.10.1(eslint@10.15.0(supports-color@7.2.0))':
     dependencies:
@@ -2341,9 +2342,7 @@ snapshots:
 
   chai@6.3.0: {}
 
-  citty@0.1.6:
-    dependencies:
-      consola: 3.4.2
+  citty@0.2.2: {}
 
   consola@3.4.2: {}
 
